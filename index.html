@@ -327,6 +327,21 @@
     .question-card.q-ref-highlight {
       animation: qHighlightWash 1.4s ease-out;
     }
+
+    .topic-sidebar-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(25,24,21,.28); opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s ease; }
+    .topic-sidebar { position: fixed; z-index: 41; inset: 0 auto 0 0; width: min( min(86vw, 340px), 340px); background: #FAF9F6; border-right: 1px solid #E6E4DD; box-shadow: 12px 0 35px rgba(30,28,22,.10); transform: translateX(-105%); transition: transform .24s ease; display: flex; flex-direction: column; }
+    body.topic-sidebar-open { overflow: hidden; }
+    body.topic-sidebar-open .topic-sidebar { transform: translateX(0); }
+    body.topic-sidebar-open .topic-sidebar-backdrop { opacity: 1; visibility: visible; }
+    .topic-nav-group { padding: 8px 10px 5px; color: #8A857A; font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .topic-nav-item { display: block; width: 100%; text-align: left; padding: 10px 11px; border-radius: 8px; color: #4A4842; font-size: 13px; line-height: 1.4; transition: background .15s ease, color .15s ease; }
+    .topic-nav-item:hover { background: #F0EEE8; }
+    .topic-nav-item.active { background: #EAE7DE; color: #1C1B18; font-weight: 600; }
+    .sidebar-reading-settings { border-top: 1px solid #E8E5DD; background: #F7F6F1; padding: 14px 16px 18px; }
+    .sidebar-setting-label { display:block; color:#6B6860; font-size:11px; font-weight:600; margin-bottom:7px; }
+    #readingFontSize { width:100%; accent-color:#57554E; }
+    .answer-body { font-size:var(--reading-font-size, 16px) !important; }
+    .question-title { font-size:calc(var(--reading-font-size, 16px) * .97) !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-stone-200 selection:text-stone-900">
@@ -335,31 +350,25 @@
   <header class="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E6E4DD]">
     <div class="max-w-3xl mx-auto px-4 pt-3 pb-3">
       <!-- Top Minimal Title Row -->
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div class="min-w-0">
-          <h1 class="text-[16px] sm:text-[17px] font-semibold tracking-tight text-[#1C1B18] truncate">
-            Pharma Tana
-          </h1>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openTopicSidebar" type="button" aria-label="Open topics" aria-expanded="false"
+            class="shrink-0 w-9 h-9 grid place-items-center rounded-lg border border-[#E1DED5] bg-white text-[#34322D] hover:bg-[#F1EFE9] transition">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-[16px] sm:text-[17px] font-semibold tracking-tight text-[#1C1B18] truncate">Pharma Tana</h1>
+            <p id="activeTopicName" class="text-[11px] text-[#817D73] truncate">General Pharmacology</p>
+          </div>
         </div>
-
-        <!-- Minimal Expand / Collapse All Text Button -->
-        <button
-          id="toggleAllBtn"
-          type="button"
-          class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[#4A4842] hover:text-[#1C1B18] hover:bg-[#EFECE4] transition"
-        >
-          <span id="toggleAllText">Expand All</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="questionCountBadge" class="px-2.5 py-2 rounded-lg bg-[#F1EFE9] text-[#4A4842] text-xs font-medium">33 Qs</span>
+          <button id="toggleAllBtn" type="button" class="inline-flex items-center px-2.5 py-2 rounded-lg text-xs font-medium text-[#4A4842] hover:bg-[#EFECE4] transition"><span id="toggleAllText">Expand All</span></button>
+        </div>
       </div>
-
-      <!-- Topic Dropdown Selector -->
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1 min-w-0">
-          <label for="topicDropdown" class="sr-only">Select Pharmacology Topic</label>
-          <select
-            id="topicDropdown"
-            class="topic-select w-full rounded-lg border border-[#DCD9D0] bg-white pl-3 pr-9 py-2 text-[14.5px] font-medium text-[#1C1B18] focus:border-[#78756E] focus:outline-none transition cursor-pointer"
-          >
+      <div class="hidden" aria-hidden="true">
+        <label for="topicDropdown" class="sr-only">Select Pharmacology Topic</label>
+        <select id="topicDropdown" class="topic-select">
             <optgroup label="Board A">
               <option value="gen-pharma">General Pharmacology</option>
               <option value="pharmacokinetics">Pharmacokinetics</option>
@@ -380,17 +389,27 @@
               <option value="clinical-pharma">Clinical Pharmacology</option>
             </optgroup>
           </select>
-        </div>
-
-        <span
-          id="questionCountBadge"
-          class="shrink-0 px-2.5 py-2 rounded-lg bg-[#F1EFE9] text-[#4A4842] text-xs font-medium"
-        >
-          33 Qs
-        </span>
       </div>
     </div>
   </header>
+
+  <!-- Slide-in topic navigation -->
+  <div id="topicSidebarBackdrop" class="topic-sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="topicSidebar" class="topic-sidebar" aria-label="Topic navigation" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[#E8E5DD]">
+      <div><h2 class="text-[16px] font-semibold text-[#1C1B18]">All Topics</h2><p class="text-[11px] text-[#89857B] mt-0.5">Pharmacology question bank</p></div>
+      <button id="closeTopicSidebar" type="button" aria-label="Close topics" class="w-8 h-8 rounded-lg grid place-items-center text-[#68645B] hover:bg-[#F0EEE8]">✕</button>
+    </div>
+    <nav id="topicSidebarList" class="px-3 py-3 overflow-y-auto flex-1"></nav>
+    <section class="sidebar-reading-settings" aria-label="Reading settings">
+      <h3 class="text-[13px] font-semibold text-[#34322D] mb-3">Reading Settings</h3>
+      <div class="flex items-center justify-between mb-1">
+        <label class="sidebar-setting-label mb-0" for="readingFontSize">Font Size</label>
+        <span id="readingFontSizeValue" class="text-[11px] font-medium text-[#6B6860]">16 px</span>
+      </div>
+      <input id="readingFontSize" type="range" min="12" max="22" step="1" value="16" />
+    </section>
+  </aside>
 
   <!-- Main Book-Style Question List Container -->
   <main class="flex-1 w-full max-w-3xl mx-auto px-3.5 sm:px-4 py-4 sm:py-6">
@@ -3984,10 +4003,72 @@ Steroids refer to compounds containing the cyclopentanoperhydrophenanthrene ring
     const boardBadge = document.getElementById('boardBadge');
     const toggleAllBtn = document.getElementById('toggleAllBtn');
     const toggleAllText = document.getElementById('toggleAllText');
+    const activeTopicName = document.getElementById('activeTopicName');
+    const topicSidebar = document.getElementById('topicSidebar');
+    const topicSidebarBackdrop = document.getElementById('topicSidebarBackdrop');
+    const topicSidebarList = document.getElementById('topicSidebarList');
+    const readingFontSize = document.getElementById('readingFontSize');
+    const readingFontSizeValue = document.getElementById('readingFontSizeValue');
+
+    function applyReadingSettings() {
+      const size = Number(readingFontSize.value);
+      document.body.style.setProperty('--reading-font-size', `${size}px`);
+      readingFontSizeValue.textContent = `${size} px`;
+      try {
+        localStorage.setItem('pharmaTanaReadingFontSize', String(size));
+      } catch (e) {}
+    }
+
+    try {
+      const savedSize = Number(localStorage.getItem('pharmaTanaReadingFontSize'));
+      if (Number.isFinite(savedSize) && savedSize >= 12 && savedSize <= 22) {
+        readingFontSize.value = String(savedSize);
+      } else {
+        const oldSettings = JSON.parse(localStorage.getItem('pharmaTanaReadingSettings') || 'null');
+        if (oldSettings && Number.isFinite(Number(oldSettings.size))) {
+          readingFontSize.value = String(Math.min(22, Math.max(12, Number(oldSettings.size))));
+        }
+      }
+    } catch (e) {}
+    readingFontSize.addEventListener('input', applyReadingSettings);
+    applyReadingSettings();
+
+    function setTopicSidebar(open) {
+      document.body.classList.toggle('topic-sidebar-open', open);
+      topicSidebar.setAttribute('aria-hidden', String(!open));
+      topicSidebarBackdrop.setAttribute('aria-hidden', String(!open));
+      document.getElementById('openTopicSidebar').setAttribute('aria-expanded', String(open));
+    }
+
+    function renderTopicSidebar() {
+      let html = '';
+      ['Board A', 'Board B'].forEach(board => {
+        html += `<div class="topic-nav-group">${board}</div>`;
+        TOPICS.filter(topic => topic.board === board).forEach(topic => {
+          const cleanTitle = topic.title.replace(/^\d+\.\s*/, '').replace(/\s*\(Q\d+\s*[–-]\s*Q\d+\)/, '');
+          html += `<button type="button" class="topic-nav-item${topic.id === currentTopicId ? ' active' : ''}" data-topic-id="${topic.id}">${cleanTitle}</button>`;
+        });
+      });
+      topicSidebarList.innerHTML = html;
+    }
+
+    document.getElementById('openTopicSidebar').addEventListener('click', () => setTopicSidebar(true));
+    document.getElementById('closeTopicSidebar').addEventListener('click', () => setTopicSidebar(false));
+    topicSidebarBackdrop.addEventListener('click', () => setTopicSidebar(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setTopicSidebar(false); });
+    topicSidebarList.addEventListener('click', e => {
+      const item = e.target.closest('[data-topic-id]');
+      if (!item) return;
+      topicDropdown.value = item.dataset.topicId;
+      topicDropdown.dispatchEvent(new Event('change'));
+      setTopicSidebar(false);
+    });
 
     // Render Questions for Active Topic
     function renderTopicQuestions(autoOpenQNum = null) {
       const topic = TOPICS.find((t) => t.id === currentTopicId) || TOPICS[0];
+      if (activeTopicName) activeTopicName.textContent = topic.title.replace(/^\d+\.\s*/, '').replace(/\s*\(Q\d+\s*[–-]\s*Q\d+\)/, '');
+      if (topicSidebarList) renderTopicSidebar();
       boardBadge.textContent = topic.board;
 
       const filtered = ALL_QUESTIONS.filter((q) => q.num >= topic.start && q.num <= topic.end);
