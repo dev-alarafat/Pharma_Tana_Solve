@@ -272,6 +272,17 @@
       font-size: 1.02em;
     }
 
+    /* Smaller, comfortable typography on phones */
+    @media (max-width: 639px) {
+      .question-title { font-size: 14px; line-height: 1.42; }
+      .answer-body { font-size: 14px; line-height: 1.65; }
+      .answer-body table { font-size: 13px; }
+      .answer-body blockquote { font-size: 13.5px; }
+      .answer-panel { padding: 14px 14px 18px; }
+      .question-row-btn { padding: 13px 14px; gap: 9px; }
+      .q-pill { font-size: 11px; padding: 2px 7px; }
+    }
+
     /* Chevron smooth rotation */
     .chevron-icon {
       transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -349,24 +360,24 @@
             id="topicDropdown"
             class="topic-select w-full rounded-lg border border-[#DCD9D0] bg-white pl-3 pr-9 py-2 text-[14.5px] font-medium text-[#1C1B18] focus:border-[#78756E] focus:outline-none transition cursor-pointer"
           >
-            <optgroup label="Board A (Questions 1 – 202)">
-              <option value="gen-pharma">1. General Pharmacology (Q1 – Q33)</option>
-              <option value="pharmacokinetics">2. Pharmacokinetics (Q34 – Q55)</option>
-              <option value="pharmacodynamics">3. Pharmacodynamics (Q56 – Q77)</option>
-              <option value="ans">4. Autonomic Nervous System (ANS) (Q78 – Q113)</option>
-              <option value="cvs">5. Cardiovascular System (CVS) (Q114 – Q151)</option>
-              <option value="diuretics">6. Diuretics (Q152 – Q160)</option>
-              <option value="haematinics">7. Haematinics (Q161 – Q170)</option>
-              <option value="endocrine">8. Endocrine Pharmacology (Q171 – Q202)</option>
+            <optgroup label="Board A">
+              <option value="gen-pharma">General Pharmacology</option>
+              <option value="pharmacokinetics">Pharmacokinetics</option>
+              <option value="pharmacodynamics">Pharmacodynamics</option>
+              <option value="ans">Autonomic Nervous System (ANS)</option>
+              <option value="cvs">Cardiovascular System (CVS)</option>
+              <option value="diuretics">Diuretics</option>
+              <option value="haematinics">Haematinics</option>
+              <option value="endocrine">Endocrine Pharmacology</option>
             </optgroup>
-            <optgroup label="Board B (Questions 203 – 346)">
-              <option value="antimicrobial">1. Antimicrobial Chemotherapy (Q203 – Q252)</option>
-              <option value="cns">2. Central Nervous System (CNS) (Q253 – Q280)</option>
-              <option value="opioids-ga">3. Opioids &amp; General Anesthetics (Q281 – Q297)</option>
-              <option value="git">4. Gastrointestinal Tract (GIT) (Q298 – Q311)</option>
-              <option value="respiratory">5. Respiratory Pharmacology (Q312 – Q321)</option>
-              <option value="autacoids-nsaids">6. Autacoids &amp; NSAIDs (Q322 – Q337)</option>
-              <option value="clinical-pharma">7. Clinical Pharmacology (Q338 – Q346)</option>
+            <optgroup label="Board B">
+              <option value="antimicrobial">Antimicrobial Chemotherapy</option>
+              <option value="cns">Central Nervous System (CNS)</option>
+              <option value="opioids-ga">Opioids &amp; General Anesthetics</option>
+              <option value="git">Gastrointestinal Tract (GIT)</option>
+              <option value="respiratory">Respiratory Pharmacology</option>
+              <option value="autacoids-nsaids">Autacoids &amp; NSAIDs</option>
+              <option value="clinical-pharma">Clinical Pharmacology</option>
             </optgroup>
           </select>
         </div>
@@ -386,7 +397,7 @@
     <!-- Subtle Board Chapter Heading -->
     <div class="flex items-center justify-between mb-2.5 px-1">
       <span id="boardBadge" class="text-xs font-medium text-[#6B6860]">
-        Board A (Questions 1 – 202)
+        Board A
       </span>
       <span class="text-xs text-[#8C887E]">
         Tap to read
@@ -3731,21 +3742,21 @@ Steroids refer to compounds containing the cyclopentanoperhydrophenanthrene ring
   <script>
     // Topic Definitions with Exact Question Number Ranges
     const TOPICS = [
-      { id: 'gen-pharma', board: 'Board A (Questions 1 – 202)', title: '1. General Pharmacology (Q1 – Q33)', start: 1, end: 33 },
-      { id: 'pharmacokinetics', board: 'Board A (Questions 1 – 202)', title: '2. Pharmacokinetics (Q34 – Q55)', start: 34, end: 55 },
-      { id: 'pharmacodynamics', board: 'Board A (Questions 1 – 202)', title: '3. Pharmacodynamics (Q56 – Q77)', start: 56, end: 77 },
-      { id: 'ans', board: 'Board A (Questions 1 – 202)', title: '4. Autonomic Nervous System (ANS) (Q78 – Q113)', start: 78, end: 113 },
-      { id: 'cvs', board: 'Board A (Questions 1 – 202)', title: '5. Cardiovascular System (CVS) (Q114 – Q151)', start: 114, end: 151 },
-      { id: 'diuretics', board: 'Board A (Questions 1 – 202)', title: '6. Diuretics (Q152 – Q160)', start: 152, end: 160 },
-      { id: 'haematinics', board: 'Board A (Questions 1 – 202)', title: '7. Haematinics (Q161 – Q170)', start: 161, end: 170 },
-      { id: 'endocrine', board: 'Board A (Questions 1 – 202)', title: '8. Endocrine Pharmacology (Q171 – Q202)', start: 171, end: 202 },
-      { id: 'antimicrobial', board: 'Board B (Questions 203 – 346)', title: '1. Antimicrobial Chemotherapy (Q203 – Q252)', start: 203, end: 252 },
-      { id: 'cns', board: 'Board B (Questions 203 – 346)', title: '2. Central Nervous System (CNS) (Q253 – Q280)', start: 253, end: 280 },
-      { id: 'opioids-ga', board: 'Board B (Questions 203 – 346)', title: '3. Opioids & General Anesthetics (Q281 – Q297)', start: 281, end: 297 },
-      { id: 'git', board: 'Board B (Questions 203 – 346)', title: '4. Gastrointestinal Tract (GIT) (Q298 – Q311)', start: 298, end: 311 },
-      { id: 'respiratory', board: 'Board B (Questions 203 – 346)', title: '5. Respiratory Pharmacology (Q312 – Q321)', start: 312, end: 321 },
-      { id: 'autacoids-nsaids', board: 'Board B (Questions 203 – 346)', title: '6. Autacoids & NSAIDs (Q322 – Q337)', start: 322, end: 337 },
-      { id: 'clinical-pharma', board: 'Board B (Questions 203 – 346)', title: '7. Clinical Pharmacology (Q338 – Q346)', start: 338, end: 346 }
+      { id: 'gen-pharma', board: 'Board A', title: '1. General Pharmacology (Q1 – Q33)', start: 1, end: 33 },
+      { id: 'pharmacokinetics', board: 'Board A', title: '2. Pharmacokinetics (Q34 – Q55)', start: 34, end: 55 },
+      { id: 'pharmacodynamics', board: 'Board A', title: '3. Pharmacodynamics (Q56 – Q77)', start: 56, end: 77 },
+      { id: 'ans', board: 'Board A', title: '4. Autonomic Nervous System (ANS) (Q78 – Q113)', start: 78, end: 113 },
+      { id: 'cvs', board: 'Board A', title: '5. Cardiovascular System (CVS) (Q114 – Q151)', start: 114, end: 151 },
+      { id: 'diuretics', board: 'Board A', title: '6. Diuretics (Q152 – Q160)', start: 152, end: 160 },
+      { id: 'haematinics', board: 'Board A', title: '7. Haematinics (Q161 – Q170)', start: 161, end: 170 },
+      { id: 'endocrine', board: 'Board A', title: '8. Endocrine Pharmacology (Q171 – Q202)', start: 171, end: 202 },
+      { id: 'antimicrobial', board: 'Board B', title: '1. Antimicrobial Chemotherapy (Q203 – Q252)', start: 203, end: 252 },
+      { id: 'cns', board: 'Board B', title: '2. Central Nervous System (CNS) (Q253 – Q280)', start: 253, end: 280 },
+      { id: 'opioids-ga', board: 'Board B', title: '3. Opioids & General Anesthetics (Q281 – Q297)', start: 281, end: 297 },
+      { id: 'git', board: 'Board B', title: '4. Gastrointestinal Tract (GIT) (Q298 – Q311)', start: 298, end: 311 },
+      { id: 'respiratory', board: 'Board B', title: '5. Respiratory Pharmacology (Q312 – Q321)', start: 312, end: 321 },
+      { id: 'autacoids-nsaids', board: 'Board B', title: '6. Autacoids & NSAIDs (Q322 – Q337)', start: 322, end: 337 },
+      { id: 'clinical-pharma', board: 'Board B', title: '7. Clinical Pharmacology (Q338 – Q346)', start: 338, end: 346 }
     ];
 
     // Parse all 346 questions from the embedded raw markdown script
